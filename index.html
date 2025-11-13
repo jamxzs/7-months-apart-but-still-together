@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love doesn't fade with distance, it learns to stay.</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    font-family: "Patrick Hand", cursive;
+    background: linear-gradient(135deg, #ffcfe0 0%, #ffa1c9 50%, #ffd6e7 100%);
+    background-image: url('images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #8b1a4d;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Add a soft overlay for readability */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 192, 203, 0.35);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+    h1 {
+      font-family: "Indie Flower", cursive;
+      font-weight: 700;
+      font-size: 3.5rem;
+      margin-bottom: 40px;
+      color: #c51b5e;
+      text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+      letter-spacing: 2px;
+    }
+
+    .prompt-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(199, 27, 94, 0.3);
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+      border: 4px solid #ff9ec8;
+      position: relative;
+    }
+
+    .prompt-text {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      color: #8b1a4d;
+      font-weight: 600;
+    }
+
+    .proceed-btn {
+      background: linear-gradient(145deg, #aadceb, #7ed1f7);
+      color: white;
+      border: none;
+      padding: 20px 60px;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(199, 27, 94, 0.4);
+      font-family: "Indie Flower", cursive;
+      font-weight: 700;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proceed-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(199, 27, 94, 0.6);
+    }
+
+    .proceed-btn:active {
+      transform: translateY(2px);
+    }
+
+    .proceed-btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+      opacity: 0;
+    }
+
+    .proceed-btn:hover::before {
+      opacity: 1;
+      animation: shimmer 1.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%) rotate(45deg);
+      }
+      100% {
+        transform: translateX(100%) rotate(45deg);
+      }
+    }
+
+    .letter-container {
+      display: none;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      padding: 40px 50px 50px 50px;
+      border-radius: 35px;
+      background: linear-gradient(135deg, #fff0f8 0%, #ffe4f4 100%);
+      box-shadow: 0 25px 50px rgba(199, 27, 94, 0.35);
+      backdrop-filter: blur(15px);
+      transform: scale(0.8);
+      opacity: 0;
+      transition: all 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 6px solid transparent;
+      text-align: left;
+      font-size: 1.4rem;
+      line-height: 1.9;
+      color: #6b1a4d;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+
+    .letter-container.show {
+      display: block;
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .letter-border {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 40px;
+    }
+
+    .border-heart {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: #ff4c9e;
+      transform: rotate(-45deg);
+      animation: pulse 3s infinite ease-in-out;
+      border-radius: 5px;
+      z-index: 2;
+    }
+
+    .border-heart::before,
+    .border-heart::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: #ff4c9e;
+      border-radius: 50%;
+    }
+
+    .border-heart::before {
+      top: -14px;
+      left: 0;
+    }
+
+    .border-heart::after {
+      left: 14px;
+      top: 0;
+    }
+
+    .border-teddy {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23ffb6c1"/><circle cx="35" cy="40" r="10" fill="%23333"/><circle cx="65" cy="40" r="10" fill="%23333"/><circle cx="35" cy="40" r="4" fill="white"/><circle cx="65" cy="40" r="4" fill="white"/><ellipse cx="50" cy="65" rx="15" ry="10" fill="%23333"/><circle cx="30" cy="30" r="5" fill="pink"/><circle cx="70" cy="30" r="5" fill="pink"/></svg>') no-repeat center/contain;
+      animation: bounce 4s infinite ease-in-out;
+      z-index: 3;
+    }
+
+    /* Heart and Teddy Border Positions */
+    .border-heart:nth-child(1) {
+      top: -14px;
+      left: 8%;
+      animation-delay: 0s;
+    }
+    .border-heart:nth-child(2) {
+      top: -14px;
+      left: 25%;
+      animation-delay: 0.5s;
+    }
+    .border-heart:nth-child(3) {
+      top: -14px;
+      left: 42%;
+      animation-delay: 1s;
+    }
+    .border-heart:nth-child(4) {
+      top: -14px;
+      left: 59%;
+      animation-delay: 1.5s;
+    }
+    .border-heart:nth-child(5) {
+      top: -14px;
+      left: 76%;
+      animation-delay: 2s;
+    }
+    .border-heart:nth-child(6) {
+      top: -14px;
+      left: 93%;
+      animation-delay: 2.5s;
+    }
+
+    .border-heart:nth-child(7) {
+      bottom: -14px;
+      left: 8%;
+      animation-delay: 0.2s;
+    }
+    .border-heart:nth-child(8) {
+      bottom: -14px;
+      left: 25%;
+      animation-delay: 0.7s;
+    }
+    .border-heart:nth-child(9) {
+      bottom: -14px;
+      left: 42%;
+      animation-delay: 1.2s;
+    }
+    .border-heart:nth-child(10) {
+      bottom: -14px;
+      left: 59%;
+      animation-delay: 1.7s;
+    }
+    .border-heart:nth-child(11) {
+      bottom: -14px;
+      left: 76%;
+      animation-delay: 2.2s;
+    }
+    .border-heart:nth-child(12) {
+      bottom: -14px;
+      left: 93%;
+      animation-delay: 2.7s;
+    }
+
+    .border-teddy:nth-child(13) {
+      top: 10%;
+      left: -20px;
+      animation-delay: 0.3s;
+    }
+    .border-teddy:nth-child(14) {
+      top: 35%;
+      left: -20px;
+      animation-delay: 1.2s;
+    }
+    .border-teddy:nth-child(15) {
+      top: 60%;
+      left: -20px;
+      animation-delay: 2.1s;
+    }
+    .border-teddy:nth-child(16) {
+      top: 85%;
+      left: -20px;
+      animation-delay: 3s;
+    }
+
+    .border-teddy:nth-child(17) {
+      top: 10%;
+      right: -20px;
+      animation-delay: 0.6s;
+    }
+    .border-teddy:nth-child(18) {
+      top: 35%;
+      right: -20px;
+      animation-delay: 1.5s;
+    }
+    .border-teddy:nth-child(19) {
+      top: 60%;
+      right: -20px;
+      animation-delay: 2.4s;
+    }
+    .border-teddy:nth-child(20) {
+      top: 85%;
+      right: -20px;
+      animation-delay: 3.3s;
+    }
+
+    .letter-content {
+      position: relative;
+      z-index: 10;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      border: 2px dashed #ff9ec8;
+      height: 100%;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 28px;
+      color: #ff4c9e;
+      opacity: 0.6;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bounce {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: rotate(-45deg) scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: rotate(-45deg) scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+      .prompt-text {
+        font-size: 1.6rem;
+      }
+      .letter-container {
+        font-size: 1.2rem;
+        padding: 30px;
+        max-height: 80vh;
+      }
+      .proceed-btn {
+        padding: 16px 40px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <h1>🎀🎀</h1>
+
+    <div class="prompt-container" id="prompt">
+      <p class="prompt-text">
+        Happy 7months po satin lablab<br />
+        Please take time to read my letter
+      </p>
+      <button
+        class="proceed-btn"
+        id="proceedBtn"
+        aria-label="Proceed to apology letter"
+      >
+        💗 Proceed 💗
+      </button>
+    </div>
+
+    <div
+      class="letter-container"
+      id="letterContainer"
+      role="region"
+      aria-live="polite"
+      aria-atomic="true"
+      tabindex="0"
+    >
+      <div class="letter-border" id="letterBorder"></div>
+      <div class="letter-content" id="letterContent">
+        Kahit ulit-ulitin pa ang kwento ng buhay ko sa ibat ibang panahon, mundo, o pagkakataon ikaw pa rin ang pipiliin ko.
+        Parang ikaw talaga ang sagot sa bawat tanong ng puso ko, ang tahanan ko saan man ako dalhin ng panahon.
+        Sa dami ng maaaring mangyari, sa lahat ng daang puwedeng tahakin,ikaw at ikaw pa rin ang hantungan ng bawat paglalakbay ko. Naranasan ko saglit na mawala ka sa buhay ko pero hindi ko talaga kaya, kaya napag tanto ko na It doesn’t matter how many lifetimes I have to live, my soul will always find it’s way back to you.
+        Kaya sa bawat buhay na meron ako, sa bawat kwentong isusulat ng tadhana, ikaw pa rin ang pipiliin ko ng walang pag aalinlangan.
+        Sa milyon milyong pagkakataon at walang katapusang posibilidad, ikaw ang simula, ikaw ang dulo, at ikaw ang palaging pipiliin ng puso ko.
+        
+        Kaya sana dumating tayo sa panahong yung mga bagay na dati lang nating pinaguusapan ay maging totoo na. Yung tahimik pero payapang mundo  puno ng pagmamahal, walang takot o pagdududa.
+        Yung hindi na kailangang itanong kung hanggang kailan tayo, kasi pareho nating alam na sa dulo ng lahat, tayo pa rin ang magkasama.
+        Sana umabot tayo sa araw na hindi lang natin pinapangarap ang ganitong buhay, kundi sabay nating binubuo hindi lang sa mga gabing puno ng kwento, kundi sa mga umagang sabay tayong gigising.
+        Sa mga araw na kahit pagod tayo, buo pa rin ang ngiti kasi magkasama tayo.
+        Gusto kong makarating sa mundong yon kasama ka  hindi man perpekto, pero sapat na dahil nandiyan ka.
+        At sa lahat ng unos at pagbabago, sana sa huli, tayo pa rin ang pipiliin ng tadhana, gaya ng paulit-ulit nating pinili ang isa’t isa. ❤️
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const proceedBtn = document.getElementById("proceedBtn");
+      const promptContainer = document.getElementById("prompt");
+      const letterContainer = document.getElementById("letterContainer");
+      const letterBorder = document.getElementById("letterBorder");
+      const floatingHearts = document.getElementById("floatingHearts");
+
+      // Create border hearts and teddy bears
+      for (let i = 0; i < 20; i++) {
+        const element = document.createElement("div");
+        if (i < 12) {
+          element.classList.add("border-heart");
+          element.style.animationDelay = `${i * 0.4}s`;
+        } else {
+          element.classList.add("border-teddy");
+          element.style.animationDelay = `${(i - 12) * 0.9}s`;
+        }
+        letterBorder.appendChild(element);
+      }
+
+      // Create floating hearts
+      function createFloatingHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 12 + 8) + "s";
+        heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+        heart.style.opacity = Math.random() * 0.4 + 0.3;
+
+        floatingHearts.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 18000);
+      }
+
+      // Create initial floating hearts
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createFloatingHeart, i * 400);
+      }
+
+      // Continue creating hearts periodically
+      setInterval(createFloatingHeart, 1000);
+
+      // Proceed button functionality
+      proceedBtn.addEventListener("click", function () {
+        promptContainer.style.opacity = 0;
+        promptContainer.style.transition = "opacity 0.8s ease";
+
+        setTimeout(() => {
+          promptContainer.style.display = "none";
+          letterContainer.classList.add("show");
+
+          // Focus the letter for accessibility
+          letterContainer.focus();
+        }, 800);
+      });
+    });
+  </script>
+</body>
+</html>
